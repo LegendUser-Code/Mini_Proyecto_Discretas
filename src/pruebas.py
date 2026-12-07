@@ -3,7 +3,7 @@
 
 import sys
 from grafo import ARISTAS, construir_grafo, grafo
-from dijkstra import dijkstra
+from dijkstra import dijkstra , dijkstra_heap
 
 INFINITO = float("inf")
 
@@ -157,6 +157,38 @@ def ejecutar_pruebas():
             print(f"ERROR {prueba.__name__}  -> {type(e).__name__}: {e}")
     print(f"\n{len(pruebas) - fallidas}/{len(pruebas)} pruebas correctas")
     sys.exit(1 if fallidas else 0)
+
+
+# La versión con heap coincide con la lineal en los 64 pares (costo y ruta válida).
+def prueba_heap_igual_a_lineal():
+    for u in grafo:
+        for v in grafo:
+            a = dijkstra(grafo, u, v)
+            b = dijkstra_heap(grafo, u, v)
+            assert a["costo"] == b["costo"], (u, v, a["costo"], b["costo"])
+            assert costo_de_ruta(grafo, b["ruta"]) == b["costo"], (u, v)
+
+
+# La versión con heap también reproduce la solución manual P -> V.
+def prueba_heap_solucion_manual():
+    r = dijkstra_heap(grafo, "P", "V")
+    assert r["ruta"] == ["P", "B", "D", "F", "V"], r["ruta"]
+    assert r["costo"] == 1310
+    assert r["relajaciones"] == 8
+    assert r["orden_extraccion"] == ["P", "A", "B", "D", "C", "F", "E", "V"]
+
+
+# La versión con heap maneja destino inalcanzable y pesos negativos.
+def prueba_heap_casos_borde():
+    g = construir_grafo(ARISTAS)
+    g["Z"] = []
+    assert dijkstra_heap(g, "P", "Z")["ruta"] is None
+    g2 = construir_grafo(ARISTAS + [("P", "V", -5)])
+    try:
+        dijkstra_heap(g2, "P", "V")
+    except ValueError:
+        return
+    assert False, "Debió lanzar ValueError"
 
 
 if __name__ == "__main__":
