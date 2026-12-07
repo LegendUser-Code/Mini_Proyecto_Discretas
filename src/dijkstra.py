@@ -1,7 +1,7 @@
 # Descripción del módulo: implementación desde cero del algoritmo de Dijkstra
 # (versión con selección lineal) para encontrar la ruta de costo mínimo en un
 # grafo no dirigido y ponderado con pesos no negativos.
-
+import heapq
 INFINITO = float("inf")
 
 
@@ -116,6 +116,69 @@ def dijkstra(grafo, origen, destino):
         "mensaje": mensaje,
     }
 
+
+# Descripción de la función: calcula la ruta de costo mínimo con Dijkstra
+# usando una cola de prioridad (heapq) en lugar de selección lineal.
+# Usa "eliminación perezosa": se permiten entradas repetidas en el heap y las
+# desactualizadas (nodo ya fijado) se descartan al extraerlas.
+# Parámetros: grafo -> dict {nodo: [(vecino, peso), ...]}
+#             origen, destino -> nodos de inicio y fin.
+# Resultado esperado: el mismo dict que dijkstra() (mismas claves).
+# Ejemplo: dijkstra_heap(grafo, "P", "V") -> ruta P,B,D,F,V y costo 1310
+def dijkstra_heap(grafo, origen, destino):
+    validar_entrada(grafo, origen, destino)
+
+    distancias = {nodo: INFINITO for nodo in grafo}
+    predecesores = {nodo: None for nodo in grafo}
+    distancias[origen] = 0
+    fijados = set()
+    orden_extraccion = []
+    relajaciones = 0
+
+    # Cada entrada del heap es (distancia, nodo)
+    cola = [(0, origen)]
+
+    while cola:
+        dist, actual = heapq.heappop(cola)
+
+        # Entrada desactualizada: el nodo ya se fijó con una distancia menor
+        if actual in fijados:
+            continue
+
+        fijados.add(actual)
+        orden_extraccion.append(actual)
+
+        if actual == destino:
+            break
+
+        for vecino, peso in grafo[actual]:
+            if vecino not in fijados:
+                nueva = dist + peso
+                if nueva < distancias[vecino]:
+                    distancias[vecino] = nueva
+                    predecesores[vecino] = actual
+                    relajaciones += 1
+                    heapq.heappush(cola, (nueva, vecino))
+
+    if distancias[destino] == INFINITO:
+        ruta = None
+        costo = None
+        mensaje = f"No existe ruta entre {origen} y {destino}."
+    else:
+        ruta = reconstruir_ruta(predecesores, origen, destino)
+        costo = distancias[destino]
+        mensaje = f"Ruta encontrada de {origen} a {destino}."
+
+    return {
+        "ruta": ruta,
+        "costo": costo,
+        "distancias": distancias,
+        "predecesores": predecesores,
+        "nodos_extraidos": len(orden_extraccion),
+        "orden_extraccion": orden_extraccion,
+        "relajaciones": relajaciones,
+        "mensaje": mensaje,
+    }
 
 if __name__ == "__main__":
     from grafo import grafo
