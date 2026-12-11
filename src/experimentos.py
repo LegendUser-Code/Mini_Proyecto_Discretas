@@ -5,20 +5,19 @@
 # Número de grupo:
 # Laboratorio 5
 
-# Descripción del módulo: mide el tiempo de Dijkstra (lineal y heap), BFS y DFS
-# en grafos de 8, 50, 100 y 500 vértices; guarda un CSV y genera una gráfica.
+# Descripción del módulo: mide el tiempo de Dijkstra (lineal y heap)
+# en grafos de 8, 50, 100 y 500 vértices, muestra los resultados en pantalla
+# y genera una gráfica.
 # Se ejecuta con: python src/experimentos.py
 
 import random
 import time
 import platform
-import csv
 import os
 import matplotlib.pyplot as plt
 
 from grafo import grafo as grafo_original
 from dijkstra import dijkstra, dijkstra_heap
-from recorridos import bfs, dfs
 
 REPETICIONES = 10
 TAMANOS = [8, 50, 100, 500]
@@ -53,7 +52,7 @@ def generar_grafo(n, extras_por_nodo=2, semilla=1):
 
 # Descripción de la función: mide cuánto tarda una función en ejecutarse.
 # Hace una ejecución de calentamiento y luego REPETICIONES mediciones.
-# Parámetros: funcion -> algoritmo (dijkstra, bfs, ...); grafo, origen, destino.
+# Parámetros: funcion -> algoritmo (dijkstra o dijkstra_heap); grafo, origen, destino.
 # Resultado esperado: lista de tiempos en milisegundos.
 def medir(funcion, grafo, origen, destino):
     funcion(grafo, origen, destino)              # calentamiento (no se cuenta)
@@ -76,11 +75,10 @@ def mediana(lista):
     return (ordenada[medio - 1] + ordenada[medio]) / 2
 
 
-# Descripción de la función: corre todos los experimentos y guarda CSV y gráfica.
+# Descripción de la función: corre todos los experimentos, imprime los tiempos y guarda la gráfica.
 # Parámetros: ninguno. Resultado esperado: archivos en la carpeta datos/.
 def main():
-    algoritmos = {"Dijkstra lineal": dijkstra, "Dijkstra heap": dijkstra_heap,
-                  "BFS": bfs, "DFS": dfs}
+    algoritmos = {"Dijkstra lineal": dijkstra, "Dijkstra heap": dijkstra_heap}
     filas = []
 
     for n in TAMANOS:
@@ -98,16 +96,11 @@ def main():
             filas.append([n, aristas, round(densidad, 4), nombre,
                           round(mediana(tiempos), 4), round(promedio, 4),
                           round(min(tiempos), 4), round(max(tiempos), 4)])
-            print(f"n={n:4d}  {nombre:16s}  mediana={mediana(tiempos):.4f} ms")
+            print(f"n={n:4d} aristas={aristas:5d} densidad={densidad:.4f}  {nombre:16s}"
+                  f"  mediana={mediana(tiempos):.4f}  promedio={promedio:.4f}"
+                  f"  min={min(tiempos):.4f}  max={max(tiempos):.4f}  (ms)")
 
-    # Guardar CSV
     os.makedirs("datos", exist_ok=True)
-    with open("datos/mediciones.csv", "w", newline="", encoding="utf-8") as f:
-        escritor = csv.writer(f)
-        escritor.writerow(["vertices", "aristas", "densidad", "algoritmo",
-                           "mediana_ms", "promedio_ms", "min_ms", "max_ms"])
-        escritor.writerows(filas)
-
     # Gráfica (mediana vs. tamaño)
     for nombre in algoritmos:
         xs = [f[0] for f in filas if f[3] == nombre]

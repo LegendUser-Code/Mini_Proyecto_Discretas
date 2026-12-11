@@ -2,12 +2,6 @@
 
 Grafo usado: el de 8 nodos del enunciado (P, A, B, C, D, E, F, V), no dirigido y con pesos positivos.
 
-## BFS (anchura)
-Recorre el grafo por niveles: primero los vecinos de P, luego los vecinos de esos vecinos, y así. Encuentra el camino con **menos aristas**, pero no mira los pesos. En nuestro grafo BFS da P → B → E → V (3 aristas) con costo 1370, mientras que Dijkstra da P → B → D → F → V (4 aristas) con costo 1310. Por eso BFS no sirve para el menor costo en un grafo ponderado.
-
-## DFS (profundidad)
-Se va por un camino hasta el fondo y solo se devuelve cuando no puede seguir. Muestra un orden de exploración, pero la ruta que encuentra depende del orden de los vecinos y no garantiza el menor costo ni el menor número de aristas.
-
 ## Kruskal y Prim
 Los dos buscan un **árbol de expansión mínima**: un conjunto de aristas que conecta todos los vértices con el menor costo total y sin ciclos. Kruskal ordena todas las aristas de menor a mayor peso y las agrega si no forman ciclo. Prim empieza en un nodo y va agregando la arista más barata que conecta el árbol con un nodo nuevo. No resuelven el camino P–V, porque minimizan el costo de conectar todo el grafo y no el costo de ir de un nodo a otro; en un árbol de expansión mínima la ruta entre P y V puede ser más larga que la de Dijkstra.
 
