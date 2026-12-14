@@ -1,0 +1,48 @@
+El código de Dijkstra.py es un algoritmo que calcula una ruta de costo mínimo en un grafo no dirigido y ponderado utilizando el algoritmo de Dijkstra. Aquí te explico cómo se implementa:
+
+1. **Validación de entrada**: Se verifica que los nodos existen en el grafo y que las aristas no tienen pesos negativos.
+
+2. **Reconstrucción de la ruta**: La función reconstruye la ruta desde el destino hasta el origen, considerando los predecesores del nodo actual.
+
+3. **Calidad del algoritmo**: El algoritmo es correcto en términos de que:
+   - Se verifica que el origen y el destino existen en el grafo.
+   - No se admite un peso negativo para las aristas.
+   - La ruta no debe estar en la lista de nodos fijados.
+
+4. **Funciones principales**:
+   - `validar_entrada`: Verifica si los nodos son válidos y que las aristas no tienen pesos negativos.
+   - `reconstruir_ruta(predecesores, origen, destino)`: Recorre el grafo desde el nodo destino hasta el origen, considerando los predecesores del nodo actual.
+   - `dijkstra(grafo, origen, destino)`: Calcula la ruta de costo mínimo utilizando una cola de prioridad (heapq).
+
+5. **Funciones auxiliares**:
+   - `distancias`: Muestra las distancias desde el origen a todos los nodos.
+   - `predecesores`: Muestra el predecesor del nodo actual en cada nodo.
+   - `orden_extraccion`: Muestra la lista de nodos fijados.
+
+6. **Pruebas**:
+   - La función `dijkstra_heap` utiliza una cola de prioridad para mejorar la eficiencia y evitar las operaciones de selección lineal, lo que es útil en casos de gráficos con muchos nodos o aristas.
+   - La función `prueba_cambio_de_peso` se usa para verificar que el algoritmo no admite cambios en los pesos de las aristas.
+
+### Observaciones y Comparación:
+
+- **Validación de entrada**: Los casos de prueba son muy útiles para comprobar que la lógica del algoritmo funciona correctamente. La mayoría de los casos son correctos, pero hay algunos que pueden ser considerados como errores (como el caso `prueba_cambio_de_peso`).
+  
+- **Reconstrucción de la ruta**: Los casos de prueba son muy útiles para comprobar que la función `reconstruir_ruta` funciona correctamente. La mayoría de los casos son correctos, pero hay algunos que pueden ser considerados como errores (como el caso `prueba_destino_inalcanzable`).
+
+- **Calidad del algoritmo**: Los casos de prueba son muy útiles para comprobar que el algoritmo es correcto en términos de la calidad. La mayoría de los casos son correctos, pero hay algunos que pueden ser considerados como errores (como el caso `prueba_heap_casos_borde`).
+
+- **Funciones auxiliares**: Los casos de prueba son muy útiles para comprobar que las funciones `distancias`, `predecesores` y `orden_extraccion` funcionan correctamente.
+
+### Conclusiones:
+
+El código de Dijkstra.py es un algoritmo eficiente y correcto en términos de la lógica, la validación de entrada y la calidad del algoritmo. Los casos de prueba son muy útiles para comprobar que el algoritmo funciona correctamente en todos los casos posibles.
+
+### Puntos a considerar:
+
+- **Validación de entrada**: Aunque no se ha implementado en este código, es importante validar las entradas para asegurarse de que los nodos y las aristas son válidos.
+  
+- **Reconstrucción de la ruta**: El algoritmo debería ser capaz de encontrar una ruta de costo mínimo sin problemas.
+
+- **Calidad del algoritmo**: El algoritmo es correcto en términos de que se verifica que el origen y el destino existen en el grafo y no se admite un peso negativo para las aristas.
+
+Tiempo total: 21.1 s

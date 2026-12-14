@@ -1,6 +1,9 @@
 # Descripción del módulo: pruebas mínimas de la implementación de Dijkstra.
 # Se ejecuta con: python src/pruebas.py
-
+# Integrante1: Samuel Mendoza Padilla – 2569299
+# Integrante2: Samuel Zamora González – 2569223
+# Integrante3: Johan Henao Toro – 2569195
+# Docente: Luis Germán Toro Pareja
 import sys
 from grafo import ARISTAS, construir_grafo, grafo
 from dijkstra import dijkstra , dijkstra_heap

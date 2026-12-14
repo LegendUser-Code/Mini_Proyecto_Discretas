@@ -1,3 +1,7 @@
+# Integrante1: Samuel Mendoza Padilla – 2569299
+# Integrante2: Samuel Zamora González – 2569223
+# Integrante3: Johan Henao Toro – 2569195
+# Docente: Luis Germán Toro Pareja
 # Descripción del módulo: implementación desde cero del algoritmo de Dijkstra
 # (versión con selección lineal) para encontrar la ruta de costo mínimo en un
 # grafo no dirigido y ponderado con pesos no negativos.

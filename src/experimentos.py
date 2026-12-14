@@ -2,8 +2,6 @@
 # Integrante2: Samuel Zamora González – 2569223
 # Integrante3: Johan Henao Toro – 2569195
 # Docente: Luis Germán Toro Pareja
-# Número de grupo:
-# Laboratorio 5
 
 # Descripción del módulo: mide el tiempo de Dijkstra (lineal y heap)
 # en grafos de 8, 50, 100 y 500 vértices, muestra los resultados en pantalla

@@ -1,5 +1,9 @@
 # Descripción del módulo: define el grafo ponderado del ejercicio (8 nodos,
 # 13 aristas, no dirigido) y funciones auxiliares para construirlo y verificarlo.
+# Integrante1: Samuel Mendoza Padilla – 2569299
+# Integrante2: Samuel Zamora González – 2569223
+# Integrante3: Johan Henao Toro – 2569195
+# Docente: Luis Germán Toro Pareja
 
 # Lista de aristas de la tabla del enunciado: (nodo1, nodo2, peso)
 ARISTAS = [
