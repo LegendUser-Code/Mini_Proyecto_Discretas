@@ -4,12 +4,10 @@
 - Integrante 2: Samuel Zamora González – 2569223
 - Integrante 3: Johan Henao Toro – 2569195
 - Docente: Luis Germán Toro Pareja
-- Número de grupo:
-- Laboratorio 5
 
 Este documento explica cuatro algoritmos del curso que **no se implementan** en el proyecto. Para cada uno se indica para qué sirve, qué resuelve y qué no, y por qué no reemplaza a Dijkstra en el problema de la ruta de costo mínimo entre el campus Príncipe (P) y Villa Campestre (V).
 
-## Punto de partida: qué problema resuelve Dijkstra
+# Punto de partida: qué problema resuelve Dijkstra
 
 Dijkstra responde una pregunta concreta: **¿cuál es el camino de menor costo entre un origen y un destino?** Sobre el grafo del ejercicio (8 nodos, 13 aristas, pesos positivos) el resultado es:
 
@@ -18,16 +16,16 @@ Dijkstra responde una pregunta concreta: **¿cuál es el camino de menor costo e
 
 Los cuatro algoritmos siguientes resuelven otras preguntas. El grafo y sus pesos son datos sintéticos, igual que en el resto del proyecto.
 
-| Algoritmo | Pregunta que responde | ¿Da el camino P–V de menor costo? |
-|---|---|---|
-| Kruskal | ¿Cómo conectar todos los nodos con el menor costo total? | No |
-| Prim | ¿Cómo conectar todos los nodos con el menor costo total? | No |
-| Fleury | ¿Se pueden recorrer todas las aristas una sola vez? | No |
-| Flujo máximo | ¿Cuánto se puede enviar de origen a destino con capacidades? | No |
+| Algoritmo  | Pregunta que responde    |      ¿Da el camino P–V de menor costo? |
+|------------|--------------------------------------------------------------|----|
+| Kruskal    | ¿Cómo conectar todos los nodos con el menor costo total?     | No |
+| Prim       | ¿Cómo conectar todos los nodos con el menor costo total?     | No |
+| Fleury     | ¿Se pueden recorrer todas las aristas una sola vez?          | No |
+|Flujo máximo| ¿Cuánto se puede enviar de origen a destino con capacidades? | No |
 
 ---
 
-## 1. Kruskal
+# 1. Kruskal
 
 **Para qué sirve.** Construye un **árbol de expansión mínima** (AEM): un subconjunto de aristas que conecta todos los vértices, sin ciclos, con la menor suma de pesos posible. Un grafo conexo de V vértices produce un árbol con V − 1 aristas.
 
@@ -41,17 +39,17 @@ Para detectar ciclos se usa una estructura de conjuntos disjuntos (unión-búsqu
 
 **Ejemplo en el grafo del ejercicio.** Orden de revisión y decisión:
 
-| Arista | Peso | Decisión |
-|---|---|---|
-| D–F | 180 | Aceptada |
-| B–D | 220 | Aceptada |
-| C–D | 250 | Aceptada |
-| E–F | 250 | Aceptada |
-| D–E | 300 | Descartada (D y E ya están conectados por F) |
-| P–A | 350 | Aceptada |
-| E–V | 350 | Aceptada |
-| F–V | 390 | Descartada (ciclo) |
-| A–C | 400 | Aceptada (une {P, A} con el resto) |
+| Arista |Peso | Decisión |
+|--------|-----|----------|
+| D–F    | 180 | Aceptada |
+| B–D    | 220 | Aceptada |
+| C–D    | 250 | Aceptada |
+| E–F    | 250 | Aceptada |
+| D–E    | 300 | Descartada (D y E ya están conectados por F) |
+| P–A    | 350 | Aceptada |
+| E–V    | 350 | Aceptada |
+| F–V    | 390 | Descartada (ciclo) |
+| A–C    | 400 | Aceptada (une {P, A} con el resto) |
 | C–F, B–E, P–B, A–D | 450, 500, 520, 600 | Descartadas (ya hay 7 aristas) |
 
 Aristas del AEM: D–F, B–D, C–D, E–F, P–A, E–V, A–C. **Costo total: 2000.**
@@ -62,7 +60,7 @@ Aristas del AEM: D–F, B–D, C–D, E–F, P–A, E–V, A–C. **Costo total:
 
 ---
 
-## 2. Prim
+# 2. Prim
 
 **Para qué sirve.** Resuelve el mismo problema que Kruskal (árbol de expansión mínima) con otra estrategia: **crece un solo árbol** desde un nodo inicial.
 
@@ -76,15 +74,15 @@ Con lista de adyacencia y cola de prioridad su complejidad es O(E log V); con b�
 
 **Ejemplo desde P.** Orden en que entran los nodos al árbol:
 
-| Paso | Nodo agregado | Arista usada | Peso |
-|---|---|---|---|
-| 1 | A | P–A | 350 |
-| 2 | C | A–C | 400 |
-| 3 | D | C–D | 250 |
-| 4 | F | D–F | 180 |
-| 5 | B | D–B | 220 |
-| 6 | E | F–E | 250 |
-| 7 | V | E–V | 350 |
+| Paso | Nodo agregado |Arista usada|Peso |
+|------|---------------|------------|-----|
+|  1   |       A       |    P–A     | 350 |
+|  2   |       C       |    A–C     | 400 |
+|  3   |       D       |    C–D     | 250 |
+|  4   |       F       |    D–F     | 180 |
+|  5   |       B       |    D–B     | 220 |
+|  6   |       E       |    F–E     | 250 |
+|  7   |       V       |    E–V     | 350 |
 
 **Costo total: 2000**, el mismo que Kruskal. Las aristas coinciden con las de Kruskal; lo que cambia es el orden en que se descubren.
 
@@ -101,7 +99,7 @@ Por eso en el paso 2, Prim toma A–C (400) y Dijkstra, en cambio, fija B (520) 
 
 ---
 
-## 3. Fleury
+# 3. Fleury
 
 **Para qué sirve.** Construye un **recorrido euleriano**: un recorrido que pasa por **cada arista exactamente una vez**. Si empieza y termina en el mismo vértice es un **circuito euleriano**; si termina en otro, es un **camino euleriano**.
 
@@ -115,8 +113,8 @@ Por eso en el paso 2, Prim toma A–C (400) y Dijkstra, en cambio, fija B (520) 
 
 **Verificación en el grafo del ejercicio.** Grados de los vértices:
 
-| Nodo | P | A | B | C | D | E | F | V |
-|---|---|---|---|---|---|---|---|---|
+| Nodo  | P | A | B | C | D | E | F | V |
+|-------|---|---|---|---|---|---|---|---|
 | Grado | 2 | 3 | 3 | 3 | 5 | 4 | 4 | 2 |
 
 Hay **cuatro vértices de grado impar** (A, B, C y D). Como son más de dos, **este grafo no tiene recorrido euleriano**: Fleury no puede aplicarse tal cual. Como comprobación, la suma de grados es 26 = 2 × 13 aristas.
@@ -127,7 +125,7 @@ Hay **cuatro vértices de grado impar** (A, B, C y D). Como son más de dos, **e
 
 ---
 
-## 4. Flujo máximo
+# 4. Flujo máximo
 
 **Para qué sirve.** Se aplica sobre una **red de flujo**: un grafo dirigido donde cada arista tiene una **capacidad** (cantidad máxima que puede pasar por ella). El problema consiste en hallar la mayor cantidad de flujo que se puede enviar desde un nodo **fuente** hasta un nodo **sumidero**.
 
@@ -149,9 +147,9 @@ Edmonds-Karp usa BFS para buscar el camino aumentante y tiene complejidad O(V·E
 
 **Ejemplo pequeño (capacidades inventadas, solo para ilustrar).** Fuente P, sumidero V:
 
-| Arista | P→A | P→B | A→B | A→V | B→V |
-|---|---|---|---|---|---|
-| Capacidad | 10 | 5 | 15 | 5 | 10 |
+|  Arista   | P→A | P→B | A→B | A→V | B→V |
+|-----------|-----|-----|-----|-----|-----|
+| Capacidad |  10 |  5  | 15  |  5  |  10 |
 
 Caminos aumentantes encontrados:
 
@@ -167,16 +165,16 @@ Caminos aumentantes encontrados:
 
 ---
 
-## Resumen comparativo
+# Resumen comparativo
 
 | Aspecto | Dijkstra | Kruskal | Prim | Fleury | Flujo máximo |
-|---|---|---|---|---|---|
-| Objetivo | Camino de menor costo entre dos nodos | AEM (conectar todo al mínimo costo) | AEM | Recorrer cada arista una vez | Máximo envío fuente → sumidero |
+|---------|----------|---------|------|--------|--------------|
+|Objetivo |Camino de menor costo entre dos nodos|AEM (conectar todo al mínimo costo)|AEM|Recorrer cada arista una vez|Máximo envío fuente → sumidero|
 | Tipo de grafo | Ponderado, pesos ≥ 0 | Ponderado, no dirigido, conexo | Ponderado, no dirigido, conexo | No dirigido, conexo, ≤ 2 grados impares | Dirigido, con capacidades |
 | Sentido del peso | Costo (menos es mejor) | Costo | Costo | No usa pesos | Capacidad (más es mejor) |
 | Resultado en el grafo del ejercicio | P→B→D→F→V, 1310 | AEM de costo 2000 | AEM de costo 2000 | No existe (4 grados impares) | Requiere capacidades |
 | ¿Resuelve el camino P–V? | **Sí** | No (daría 1780) | No (daría 1780) | No | No |
 
-## Conclusión
+# Conclusión
 
 Los cuatro algoritmos son herramientas distintas para problemas distintos: conectar todo con el menor costo (Kruskal, Prim), recorrer todas las aristas (Fleury) y maximizar el transporte (flujo máximo). Ninguno minimiza el costo del camino entre dos nodos dados, por eso **Dijkstra es el algoritmo adecuado** para el problema planteado: encontrar la ruta de menor costo entre el campus Príncipe y el campus Villa Campestre.
