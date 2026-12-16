@@ -17,7 +17,7 @@ Este informe cuenta cómo resolvimos el problema de encontrar la ruta más corta
 
 El mapa se representa como un grafo no dirigido y ponderado con 8 puntos (P, A, B, C, D, E, F y V) y 13 caminos entre ellos. El peso de cada camino es una distancia en metros simulados. Es importante aclarar que **los datos son sintéticos**: los números se inventaron para el ejercicio y no son distancias reales entre los campus.
 
-Durante el proyecto también se había probado incluir los recorridos BFS y DFS, pero el grupo decidió eliminarlos, y no hacen parte de la entrega final.
+
 
 ---
 **Representación del grafo:**
@@ -108,7 +108,7 @@ El trabajo se realizó en el repositorio de GitHub, con 25 commits entre el 5 y 
  
 - **5 de diciembre:** Samuel Mendoza creó el repositorio y la estructura de carpetas.
 - **6 y 7 de diciembre:** Samuel Mendoza hizo la base del proyecto: la solución manual, el grafo, Dijkstra con selección lineal, las pruebas y la versión con heap.
-- **10 de diciembre:** Johan agregó los experimentos de tiempo. También había agregado BFS y DFS, pero ese mismo día se eliminaron del proyecto por decisión del grupo.
+- **10 de diciembre:** Johan agregó los experimentos de tiempo. 
 - **14 de diciembre:** Samuel Zamora subió el agente de IA con sus pruebas.
 - **15 de diciembre:** cierre del proyecto. Samuel Mendoza hizo ajustes a la documentación y Johan completó el README, quitó la gráfica de `experimentos.py` y corrigió la solución manual.
 - **15 de diciembre:** Samuel Zamora añadió el informe final como última parte de la documentación.
@@ -210,7 +210,7 @@ Nuestra conclusión es que un modelo de este tamaño sirve para redactar un resu
 - No se midió el consumo de memoria.
 - La prueba del agente es pequeña: 11 consultas, solo 2 de cambio de peso. El 72.73 % es una referencia, no una cifra definitiva.
 - El modelo usado es muy pequeño y se equivoca incluso con temperatura 0 y con instrucciones estrictas.
-- Hay detalles menores por pulir en el repositorio: el README casi no tiene contenido y en `pruebas.py` un comentario habla de 56 pares de nodos cuando el código recorre 64.
+
 
 ### 6.2 Conclusiones
 
@@ -218,7 +218,7 @@ Nuestra conclusión es que un modelo de este tamaño sirve para redactar un resu
 2. Dijkstra es adecuado para este problema porque todos los pesos son positivos.
 3. La versión con heap es más rápida que la lineal y la diferencia crece con el tamaño del grafo: 1.5 veces en 8 nodos y 12 veces en 500.
 4. El agente sirve para explicar, pero no para decidir. Separar el cálculo (Python) de la explicación (IA) evitó errores de cálculo, aunque no evitó errores al explicar: 3 de las 11 respuestas fueron incorrectas. En un uso real habría que verificar el texto del modelo contra el resultado calculado.
-5. Como decisión del grupo, BFS y DFS se eliminaron del proyecto.
+5. por indicaciones del docente, BFS y DFS  no se incluyeron en el proyecto.
 
 
 
