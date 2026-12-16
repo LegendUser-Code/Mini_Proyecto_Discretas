@@ -20,44 +20,44 @@ Con el grafo original, la ruta más corta de P a V es P → B → D → F → V 
 
 ## Qué hay en cada carpeta
 
-*Carpeta src (el código):*
+**Carpeta `src` (el código):**
 
-- grafo.py: el grafo del ejercicio.
-- dijkstra.py: el algoritmo de Dijkstra, normal y con heapq.
-- pruebas.py: las pruebas para revisar que Dijkstra funcione bien.
-- experimentos.py: mide los tiempos.
-- agente.py: el agente de IA que se usa desde la consola.
+- `grafo.py`: el grafo del ejercicio.
+- `dijkstra.py`: el algoritmo de Dijkstra, normal y con heapq.
+- `pruebas.py`: las pruebas para revisar que Dijkstra funcione bien.
+- `experimentos.py`: mide los tiempos.
+- `agente.py`: el agente de IA que se usa desde la consola.
 
-*Carpeta docs (los documentos):*
+**Carpeta `docs` (los documentos):**
 
-- InformeFinal.md: el informe final del proyecto.
-- solucion_manual.md: Dijkstra resuelto a mano, con la tabla de iteraciones.
-- algoritmos_conceptual.md: explicación corta de Kruskal, Prim, Fleury y flujo máximo.
-- documentacion_kruskal_prim_fleury_flujo.md: la explicación completa de esos cuatro algoritmos, con ejemplos.
+- `InformeFinal.md`: el informe final del proyecto.
+- `solucion_manual.md`: Dijkstra resuelto a mano, con la tabla de iteraciones.
+- `algoritmos_conceptual.md`: explicación corta de Kruskal, Prim, Fleury y flujo máximo.
+- `documentacion_kruskal_prim_fleury_flujo.md`: la explicación completa de esos cuatro algoritmos, con ejemplos.
 
-*Carpeta datos (los resultados):*
+**Carpeta `datos` (los resultados):**
 
-- Grafo.png: la imagen del grafo del ejercicio.
-- Datos_prueba-Dijkstra.xlsx: los tiempos medidos y el hardware del computador.
-- grafica_tiempos.png: la gráfica de los tiempos.
-- PruebasDeAgente.xlsx: las consultas que le hicimos al agente y si respondió bien.
-- evidencia_analisis_dijkstra.txt: el análisis que hizo el agente de nuestro código.
+- `Grafo.png`: la imagen del grafo del ejercicio.
+- `Datos_prueba-Dijkstra.xlsx`: los tiempos medidos y el hardware del computador.
+- `grafica_tiempos.png`: la gráfica de los tiempos.
+- `PruebasDeAgente.xlsx`: las consultas que le hicimos al agente y si respondió bien.
+- `evidencia_analisis_dijkstra.txt`: el análisis que hizo el agente de nuestro código.
 
 ## Qué hay que instalar
 
 1. Python 3, que se descarga de https://www.python.org/downloads/ (el código no necesita ninguna otra librería).
 2. Ollama, que se descarga de https://ollama.com/download. Solo se necesita para el agente.
-3. El modelo qwen2.5:0.5b-instruct. Con Ollama instalado, se escribe en la terminal ollama pull qwen2.5:0.5b-instruct y se espera a que termine de descargar.
+3. El modelo `qwen2.5:0.5b-instruct`. Con Ollama instalado, se escribe en la terminal `ollama pull qwen2.5:0.5b-instruct` y se espera a que termine de descargar.
 
 ## Cómo se ejecuta
 
-Hay que abrir la terminal dentro de la carpeta principal del proyecto (la que tiene src, docs y datos) y escribir python seguido de la ruta del archivo que se quiere correr:
+Hay que abrir la terminal dentro de la carpeta principal del proyecto (la que tiene `src`, `docs` y `datos`) y escribir `python` seguido de la ruta del archivo que se quiere correr:
 
-- python src/grafo.py muestra el grafo y revisa que esté bien armado.
-- python src/dijkstra.py calcula la ruta de P a V y muestra el costo, las distancias y los predecesores.
-- python src/pruebas.py corre las 12 pruebas y dice cuáles pasaron.
-- python src/experimentos.py mide los tiempos.
-- python src/agente.py abre el agente. Antes hay que tener Ollama prendido.
+- `python src/grafo.py` muestra el grafo y revisa que esté bien armado.
+- `python src/dijkstra.py` calcula la ruta de P a V y muestra el costo, las distancias y los predecesores.
+- `python src/pruebas.py` corre las 12 pruebas y dice cuáles pasaron.
+- `python src/experimentos.py` mide los tiempos.
+- `python src/agente.py` abre el agente. Antes hay que tener Ollama prendido.
 
 ## Cómo usar el agente
 
@@ -67,7 +67,7 @@ Cuando se abre el agente se pueden escribir preguntas normales, por ejemplo:
 - ¿Qué sucede si cambio el peso de D-F a 1000 entre P y V?
 - Analiza el código de dijkstra.py
 
-Para cerrarlo se escribe salir. Si Ollama no está prendido, el agente avisa que no se pudo conectar.
+Para cerrarlo se escribe `salir`. Si Ollama no está prendido, el agente avisa que no se pudo conectar.
 
 ## Cosas para tener en cuenta
 
