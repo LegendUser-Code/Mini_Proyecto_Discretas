@@ -2,15 +2,17 @@
 
 - Integrante 1: Samuel Mendoza Padilla – 2569299
 - Integrante 2: Samuel Zamora González – 2569223
-- Integrante 3: Johan Henao Toro       – 2569195
+- Integrante 3: Johan Henao Toro – 2569195
 - Docente: Luis Germán Toro Pareja
-- Mini_Proyecto_5
+- Laboratorio 5
 
-## 1. Grafo del ejercicio
+## 1. El grafo del ejercicio
 
-Grafo no dirigido, ponderado, conexo y con pesos positivos (metros simulados). Origen: **P** (Campus Príncipe). Destino: **V** (Campus Villa Campestre).
+Antes de programar, resolvimos el problema a mano. El grafo es no dirigido, tiene pesos y es conexo, y todos los pesos son positivos. Los pesos no los inventamos. Queremos ir del campus Príncipe al campus Villa Campestre gastando lo menos posible.
 
 ### Tabla de aristas
+
+Estas son las 13 aristas del enunciado. Como el grafo no es dirigido, cada una se puede recorrer en los dos sentidos.
 
 |Arista|Peso | Arista | Peso |
 |------|-----|--------|------|
@@ -24,6 +26,8 @@ Grafo no dirigido, ponderado, conexo y con pesos positivos (metros simulados). O
 
 ### Lista de adyacencia
 
+Con la tabla de arriba armamos la lista de vecinos de cada nodo. Esta misma lista es la que usamos después en el código.
+
 |Nodo| Vecinos (peso)                         |
 |----|----------------------------------------|
 | P  | A(350), B(520)                         |
@@ -35,19 +39,21 @@ Grafo no dirigido, ponderado, conexo y con pesos positivos (metros simulados). O
 | F  | C(450), D(180), E(250), V(390)         |
 | V  | E(350), F(390)                         |
 
-## 2. Procedimiento
+## 2. Cómo lo hicimos
 
-1. Origen P y destino V.
-2. Inicializar la distancia de P en 0 y las demás en infinito.
-3. Seleccionar el vértice no fijado con menor distancia provisional.
-4. Relajar sus aristas: si distancia del nodo actual + peso de la arista < distancia del vecino, actualizarla.
-5. Registrar el predecesor cada vez que haya una mejora.
-6. Detenerse cuando V quede fijado y reconstruir la ruta con los predecesores.
-7. Sumar los pesos de la ruta.
+Seguimos estos pasos, que son los que pide el enunciado:
+
+1. Ubicamos el origen (P) y el destino (V).
+2. Le pusimos distancia 0 a P y distancia infinito a todos los demás.
+3. Escogimos el nodo que todavía no estuviera fijado y tuviera la distancia más pequeña hasta ese momento.
+4. Revisamos sus vecinos y comparabamos sus pesos para elegir el camino con menos peso.
+5. Cada vez que una distancia mejoraba, anotábamos de qué nodo veniamos.
+6. Paramos cuando V quedó fijado y armamos la ruta yendo hacia atrás con los anteriores nodos.
+7. Sumamos los pesos de la ruta para sacar el costo total.
 
 ## 3. Tabla de iteraciones
 
-Formato: distancia (predecesor). Un nodo fijado se marca con - .
+En la tabla cada casilla muestra la distancia y, entre paréntesis, el predecesor. Un guion (-) significa que ese nodo ya quedó fijado.
 
 |Iter|Nodo fijado  | P |    A    |    B    |    C    |    D    |     E    |    F    | V        |
 |----|-------------|---|---------|---------|---------|---------|----------|---------|----------|
@@ -61,37 +67,41 @@ Formato: distancia (predecesor). Un nodo fijado se marca con - .
 | 7  | **E** (1020)| - |    -    |    -    |    -    |      -  | 1020  -  |    -    | 1310 (F) |
 | 8  | **V** (1310)| - |    -    |    -    |    -    |      -  |     -    |    -    | 1310 -   |
 
-### Observaciones por iteración
+### Qué pasó en cada iteración
 
-- **Iteración 1:** se fija P. Se relajan A (0 + 350 = 350) y B (0 + 520 = 520).
-- **Iteración 2:** se fija A. Se relajan C (350 + 400 = 750) y D (350 + 600 = 950).
-- **Iteración 3:** se fija B. D mejora de 950 a **740** (520 + 220) y su predecesor cambia de A a B. E queda en 1020 (520 + 500).
-- **Iteración 4:** se elige D (740) antes que C (750), porque 740 < 750. F queda en 920 (740 + 180). No mejoran C por D (990 > 750) ni E por D (1040 > 1020).
-- **Iteración 5:** se fija C. F por C daría 1200, que no mejora 920.
-- **Iteración 6:** se fija F. V queda en 1310 (920 + 390). E por F daría 1170, que no mejora 1020.
-- **Iteración 7:** se fija E. V por E daría 1370, que no mejora 1310.
-- **Iteración 8:** se fija V y el algoritmo se detiene.
+- **Iteración 1:** fijamos P. Con eso A queda en 350 (0 + 350) y B en 520 (0 + 520).
+- **Iteración 2:** fijamos A. C queda en 750 (350 + 400) y D en 950 (350 + 600).
+- **Iteración 3:** fijamos B. Aquí D mejora de 950 a **740** (520 + 220), así que su predecesor cambia de A a B. E queda en 1020 (520 + 500).
+- **Iteración 4:** tocaba escoger entre D (740) y C (750), y elegimos D porque 740 es menor. F queda en 920 (740 + 180). Por D no mejoraban ni C (990 > 750) ni E (1040 > 1020).
+- **Iteración 5:** fijamos C. Por C, F daría 1200, que es peor que 920, así que no cambia nada.
+- **Iteración 6:** fijamos F. V queda en 1310 (920 + 390). Por F, E daría 1170, que tampoco mejora 1020.
+- **Iteración 7:** fijamos E. Por E, V daría 1370, que no mejora 1310.
+- **Iteración 8:** fijamos V y ahí terminamos.
 
 ## 4. Resultado final
+
+Estas son las distancias definitivas desde P y el anterior de cada nodo:
 
 |    Nodo   | P  | A | B | C | D | E  | F | V  |
 |-----------|----|---|---|---|---|----|---|----|
 | Distancia | 0  |350|520|750|740|1020|920|1310|
 | Predecesor|None| P | P | A | B | B  | D | F  |
 
-**Reconstrucción de la ruta** (de V hacia atrás): V ← F ← D ← B ← P
+Para armar la ruta empezamos en V y vamos hacia atrás con los predecesores: V ← F ← D ← B ← P.
 
 **Ruta óptima: P → B → D → F → V**
 
 **Costo total:** 520 + 220 + 180 + 390 = **1310 m simulados**
 
-La alternativa más cercana, P → A → C → F → V, cuesta 350 + 400 + 450 + 390 = 1590. No hay empate, así que la ruta óptima es única.
+Para comparar, miramos la siguiente mejor opción, P → A → C → F → V, que cuesta 350 + 400 + 450 + 390 = 1590. Es más cara, y no hay ninguna ruta con el mismo costo, así que solo existe una ruta optima.
 
-## 5. Datos de referencia para validar el código
+## 5. Datos para comparar con el código
 
-- Nodos extraídos/seleccionados: **8** (orden: P, A, B, D, C, F, E, V)
-- Relajaciones exitosas: **8** (A, B, C, D, D otra vez, E, F, V)
+Cuando hicimos el programa, usamos estos números para saber si nos estaba dando lo mismo que a mano:
 
-## 6. Justificación de por qué se aplica Dijkstra
+- Nodos extraídos o seleccionados: **8**, en este orden: P, A, B, D, C, F, E, V.
+- Relajaciones exitosas: **8** (A, B, C, D, D otra vez, E, F y V).
 
-Dijkstra es aplicable porque **todos los pesos del grafo son positivos** (las 13 aristas tienen peso mayor que 0). Esto garantiza que, cuando un vértice se fija, su distancia ya es la mínima posible: cualquier otro camino hacia él tendría que pasar por vértices aún no fijados, que están al menos igual de lejos, y sumarle pesos no negativos no puede reducir el costo. Si existieran pesos negativos, esa garantía se perdería y el algoritmo podría dar rutas incorrectas.
+## 6. Por qué se puede usar Dijkstra
+
+Dijkstra sirve aquí porque todos los pesos del grafo son positivos: las 13 aristas pesan más que 0. Eso es importante porque, cuando un nodo se fija, su distancia ya es la mejor posible. Cualquier otro camino para llegar a él tendría que pasar por nodos que todavía no están fijados, que están igual de lejos o más, y sumar pesos que no son negativos nunca puede hacer el costo más pequeño. Si hubiera pesos negativos, eso ya no se cumpliría y el algoritmo podría darnos rutas equivocadas.

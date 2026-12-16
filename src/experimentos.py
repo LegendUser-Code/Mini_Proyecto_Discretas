@@ -4,15 +4,12 @@
 # Docente: Luis Germán Toro Pareja
 
 # Descripción del módulo: mide el tiempo de Dijkstra (lineal y heap)
-# en grafos de 8, 50, 100 y 500 vértices, muestra los resultados en pantalla
-# y genera una gráfica.
+# en grafos de 8, 50, 100 y 500 vértices y muestra los resultados en pantalla.
 # Se ejecuta con: python src/experimentos.py
 
 import random
 import time
 import platform
-import os
-import matplotlib.pyplot as plt
 
 from grafo import grafo as grafo_original
 from dijkstra import dijkstra, dijkstra_heap
@@ -73,8 +70,8 @@ def mediana(lista):
     return (ordenada[medio - 1] + ordenada[medio]) / 2
 
 
-# Descripción de la función: corre todos los experimentos, imprime los tiempos y guarda la gráfica.
-# Parámetros: ninguno. Resultado esperado: archivos en la carpeta datos/.
+# Descripción de la función: corre todos los experimentos e imprime los tiempos.
+# Parámetros: ninguno. Resultado esperado: texto en pantalla; no devuelve nada.
 def main():
     algoritmos = {"Dijkstra lineal": dijkstra, "Dijkstra heap": dijkstra_heap}
     filas = []
@@ -97,19 +94,6 @@ def main():
             print(f"n={n:4d} aristas={aristas:5d} densidad={densidad:.4f}  {nombre:16s}"
                   f"  mediana={mediana(tiempos):.4f}  promedio={promedio:.4f}"
                   f"  min={min(tiempos):.4f}  max={max(tiempos):.4f}  (ms)")
-
-    os.makedirs("datos", exist_ok=True)
-    # Gráfica (mediana vs. tamaño)
-    for nombre in algoritmos:
-        xs = [f[0] for f in filas if f[3] == nombre]
-        ys = [f[4] for f in filas if f[3] == nombre]
-        plt.plot(xs, ys, marker="o", label=nombre)
-    plt.xlabel("Número de vértices")
-    plt.ylabel("Tiempo (mediana, ms)")
-    plt.title("Tiempo de ejecución según el tamaño del grafo")
-    plt.legend()
-    plt.grid(True)
-    plt.savefig("datos/grafica_tiempos.png", dpi=150)
 
     print("\nHardware / entorno (cópialo en el informe):")
     print("Sistema:", platform.platform())
